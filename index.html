@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive pH Soil Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">🌱 Interactive pH Soil Detector</h1>
+                <p class="subtitle">Discover the perfect crops for your soil's pH level</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- pH Scale Section -->
+                <section class="ph-scale-section">
+                    <div class="ph-scale-header">
+                        <h2>Select Your Soil pH Level</h2>
+                        <div class="ph-display-container">
+                            <span class="ph-label">Current pH:</span>
+                            <span class="ph-display" id="phDisplay">7.0</span>
+                        </div>
+                    </div>
+
+                    <!-- pH Scale Container -->
+                    <div class="ph-scale-container">
+                        <div class="ph-scale-wrapper">
+                            <div class="ph-scale" id="phScale">
+                                <div class="ph-track"></div>
+                                <div class="ph-thumb" id="phThumb"></div>
+                                <div class="ph-markers">
+                                    <div class="ph-marker" data-ph="0">0</div>
+                                    <div class="ph-marker" data-ph="1">1</div>
+                                    <div class="ph-marker" data-ph="2">2</div>
+                                    <div class="ph-marker" data-ph="3">3</div>
+                                    <div class="ph-marker" data-ph="4">4</div>
+                                    <div class="ph-marker" data-ph="5">5</div>
+                                    <div class="ph-marker" data-ph="6">6</div>
+                                    <div class="ph-marker neutral" data-ph="7">7</div>
+                                    <div class="ph-marker" data-ph="8">8</div>
+                                    <div class="ph-marker" data-ph="9">9</div>
+                                    <div class="ph-marker" data-ph="10">10</div>
+                                    <div class="ph-marker" data-ph="11">11</div>
+                                    <div class="ph-marker" data-ph="12">12</div>
+                                    <div class="ph-marker" data-ph="13">13</div>
+                                    <div class="ph-marker" data-ph="14">14</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- pH Input Section -->
+                    <div class="ph-input-section">
+                        <div class="input-group">
+                            <label for="phInput" class="input-label">Enter Precise pH Value:</label>
+                            <input type="number" id="phInput" class="form-control ph-input" 
+                                   min="0" max="14" step="0.1" value="7.0" placeholder="e.g., 6.5">
+                            <button class="btn btn--primary" id="setPhBtn">Set pH</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick pH Buttons -->
+                    <div class="quick-ph-section">
+                        <h3>Quick pH Selection:</h3>
+                        <div class="quick-ph-buttons">
+                            <button class="btn btn--secondary quick-ph-btn" data-ph="1.0">1.0</button>
+                            <button class="btn btn--secondary quick-ph-btn" data-ph="3.5">3.5</button>
+                            <button class="btn btn--secondary quick-ph-btn" data-ph="5.5">5.5</button>
+                            <button class="btn btn--secondary quick-ph-btn" data-ph="7.0">7.0</button>
+                            <button class="btn btn--secondary quick-ph-btn" data-ph="8.5">8.5</button>
+                            <button class="btn btn--secondary quick-ph-btn" data-ph="10.0">10.0</button>
+                        </div>
+                    </div>
+
+                    <!-- Search Section -->
+                    <div class="search-section">
+                        <h3>🔍 Search for Crops:</h3>
+                        <div class="search-container">
+                            <input type="text" id="cropSearch" class="form-control search-input" 
+                                   placeholder="Search for crops (e.g., tomatoes, blueberries)">
+                            <button class="btn btn--primary" id="searchBtn">Search</button>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+
+                    <!-- Favorites Section -->
+                    <div class="favorites-section">
+                        <h3>⭐ Your Favorites:</h3>
+                        <div class="favorites-container" id="favoritesContainer">
+                            <p class="no-favorites">No favorites saved yet. Click on pH values to explore!</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="action-section">
+                        <button class="btn btn--primary btn--lg analyze-btn" id="analyzeBtn">
+                            🔬 Analyze This pH Level
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Information Panel -->
+                <section class="info-panel">
+                    <h3>How to Use:</h3>
+                    <div class="usage-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <p>Select a pH value using the slider, input field, or quick buttons</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <p>Click "Analyze This pH Level" to see detailed information</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <p>Explore crop recommendations and growing conditions</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Loading soil analysis...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
